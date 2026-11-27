@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flash — Hero</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{text-decoration:none}
+.nl{color:#A8A49A}.nl:hover{color:#F5F2EA}
+.st{position:relative;display:flex;align-items:center;justify-content:space-between;gap:56px;flex-wrap:wrap;padding:72px 0;border-top:1px solid #2A2A2E}
+.st:nth-of-type(even){flex-direction:row-reverse}
+.tx{flex:1 1 380px;max-width:520px;display:flex;flex-direction:column;gap:18px}
+.num{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:96px;line-height:1;letter-spacing:-0.04em;color:#2E2E33}
+.vis{flex:1 1 340px;max-width:460px;aspect-ratio:1/1;margin:0 auto;position:relative;background:#17171A;border-radius:28px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.h3{margin:0;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(30px,4vw,48px);letter-spacing:-0.025em;line-height:1.05}
+.p{margin:0;font-size:18px;line-height:1.55;color:#A8A49A}
+@keyframes rv{from{opacity:0;transform:translateY(56px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes rs{0%,100%{top:18%}50%{top:78%}}
+@supports (animation-timeline: view()){.rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% entry 65%}}
+@media (prefers-reduced-motion: reduce){.rv{animation:none!important}}
+@keyframes lgs{to{transform:rotate(360deg)}}
+.lgs{transform-origin:49.74% 67.86%;animation:lgs 5s linear infinite}
+@media (prefers-reduced-motion: reduce){.lgs{animation:none}}
+@property --s{syntax:'<number>';inherits:true;initial-value:1}
+@property --h{syntax:'<number>';inherits:true;initial-value:0}
+@keyframes pz{0%,50%{--s:1;--h:0}58%{--h:1.02}100%{--s:50;--h:1.02}}
+@keyframes pg{to{visibility:hidden}}
+@keyframes pbar{0%{width:0;opacity:1}50%{width:100%;opacity:1}54%,100%{width:100%;opacity:0}}
+@keyframes prs{to{transform:rotate(360deg)}}
+.pre{position:fixed;inset:0;z-index:9999;background:#000;pointer-events:none;--w:min(56vw,600px);--R0:calc(var(--w)*.1072);--r:calc(var(--R0)*var(--s)*var(--h));-webkit-mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));mask-image:radial-gradient(circle at 50% 50%,transparent var(--r),#000 calc(var(--r) + 1px));animation:pz 4.6s cubic-bezier(.65,0,.9,.45) forwards,pg 4.6s linear forwards}
+.pre-logo{position:absolute;left:50%;top:50%;width:var(--w);aspect-ratio:2.0874/1;transform-origin:49.74% 67.86%;transform:translate(-49.74%,-67.86%) scale(var(--s))}
+.pre-logo img{position:absolute;inset:0;width:100%;height:100%}
+.pre-ring{transform-origin:49.74% 67.86%;animation:prs 1.4s linear infinite}
+.pre-bar{position:absolute;left:50%;bottom:12vh;width:min(240px,50vw);height:3px;transform:translateX(-50%);background:#26262A;border-radius:3px;overflow:hidden}
+.pre-bar i{display:block;height:100%;background:#FF8A1A;animation:pbar 4.6s linear forwards}
+@media (prefers-reduced-motion: reduce){.pre{display:none}}
+.scan{position:absolute;left:14%;right:14%;height:3px;background:#38BDF8;box-shadow:0 0 18px #38BDF8;animation:rs 3s ease-in-out infinite}
+.sc{aspect-ratio:3/2;max-width:580px;flex-basis:420px;view-timeline-name:--sc;view-timeline-axis:block}
+.sc img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:34% 40%}
+.sc .fl,.sc .wash,.sc .vf{position:absolute;pointer-events:none;opacity:0}
+.sc .fl{left:34%;top:41%;width:60%;aspect-ratio:1/1;margin:-30% 0 0 -30%;background:radial-gradient(circle,#fff 0%,rgba(186,230,253,.85) 22%,rgba(56,189,248,0) 65%)}
+.sc .wash{inset:0;background:#fff}
+.sc .vf{inset:6%;border:1px solid rgba(255,255,255,.5)}
+.sc .vf b{position:absolute;width:22px;height:22px;border:3px solid #38BDF8}
+.tb{padding:0 26px;min-height:52px;border-radius:999px;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer;background:transparent;color:#F5F2EA;border:1px solid #5A5851}
+.tb.on{background:#38BDF8;color:#0E0E0F;border-color:#38BDF8}
+.cell{aspect-ratio:1/1;background:#2E2E33;border-radius:10px;position:relative}
+.cell.b{background:#3A3A3F}
+.ph3{aspect-ratio:3/2;max-width:580px;flex-basis:420px}
+.ph4{aspect-ratio:16/9;max-width:640px;flex-basis:440px}
+.ft-l{background:none;border:0;padding:0;min-height:32px;font:inherit;font-size:15px;color:#A8A49A;cursor:pointer;text-align:left}
+.ft-l:hover{color:#F5F2EA}
+@keyframes tm{to{transform:translateX(-50%)}}
+.tm-w{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.tm-t{display:flex;gap:20px;width:max-content;padding-right:20px;animation:tm 48s linear infinite}
+.tm-w:hover .tm-t{animation-play-state:paused}
+.tm-c{flex:none;width:min(340px,80vw);box-sizing:border-box;background:#17171A;border:1px solid #2A2A2E;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:16px}
+@media (prefers-reduced-motion: reduce){.tm-t{animation:none}.tm-w{overflow-x:auto;-webkit-mask-image:none;mask-image:none}}
+.cell.on{box-shadow:0 0 0 3px #38BDF8}
+.ck{position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:50%;background:#38BDF8;display:flex;align-items:center;justify-content:center}
+.pill{background:#F5F2EA;color:#0E0E0F;border-radius:999px;min-height:44px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:15px;white-space:nowrap}
+.sc .th{position:absolute;right:4%;bottom:5%;width:30%;border:3px solid #F5F2EA;border-radius:10px;overflow:hidden;background:#0E0E0F;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.sc .th img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+.sc .th span{display:block;padding:6px 8px;font-size:12px;font-weight:500;color:#F5F2EA;background:#0E0E0F}
+@keyframes zm{0%{transform:scale(1.35)}50%{transform:scale(1.05)}100%{transform:scale(1)}}
+@keyframes vfk{0%,15%{opacity:0;transform:scale(1.12)}35%,52%{opacity:1;transform:none}60%,100%{opacity:0}}
+@keyframes flk{0%,50%{opacity:0;transform:scale(.3)}56%{opacity:1;transform:scale(1)}78%,100%{opacity:0;transform:scale(1.5)}}
+@keyframes wsh{0%,52%{opacity:0}56%{opacity:.85}74%,100%{opacity:0}}
+@keyframes thk{0%,62%{opacity:0;transform:translateY(30px) scale(1.25) rotate(-4deg)}78%,100%{opacity:1;transform:none}}
+@supports (animation-timeline: view()){.sc img.bg{animation:zm linear both;animation-timeline:--sc;animation-range:entry 5% cover 55%}.sc .vf{animation:vfk linear both;animation-timeline:--sc;animation-range:entry 5% cover 70%}.sc .fl{animation:flk linear both;animation-timeline:--sc;animation-range:entry 5% cover 70%}.sc .wash{animation:wsh linear both;animation-timeline:--sc;animation-range:entry 5% cover 70%}.sc .th{animation:thk linear both;animation-timeline:--sc;animation-range:entry 5% cover 70%}}
+@media (prefers-reduced-motion: reduce){.sc *{animation:none!important}.sc .th{opacity:1}}
+</style>
+</helmet>
+<div style="min-height: 860px; box-sizing: border-box; background: #0E0E0F; color: #F5F2EA; font-family: Inter, sans-serif; padding: 28px 48px 72px; display: flex; flex-direction: column; gap: 56px; overflow: hidden">
+<div class="pre" aria-hidden="true">
+<div class="pre-logo">
+<img src="./assets/b6275e9e548b66db203bef08c6d7f42f.png" alt="">
+<img class="pre-ring" src="./assets/4a7d301a50c4b91baced3de24b522ec5.png" alt="">
+</div>
+<div class="pre-bar"><i></i></div>
+</div>
+<div style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#" aria-label="Flash home" style="position: relative; display: block; width: min(70vw, 150px); aspect-ratio: 2.087 / 1; filter: drop-shadow(0 0 18px rgba(255,138,26,0.22))">
+<img src="./assets/78ca0aceed3dac20efce2a5d5d7e6a54.png" alt="Flash" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<img class="lgs" src="./assets/4a7d301a50c4b91baced3de24b522ec5.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+</a>
+<nav style="display: flex; gap: 32px; font-size: 15px; flex-wrap: wrap">
+<!-- <a class="nl" href="#work">Work</a> -->
+<a class="nl" href="#services">Services</a>
+<a class="nl" href="#studio">Studio</a>
+<a class="nl" href="#contact">Contact</a>
+</nav>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+<!-- <a href="#book" style="padding: 12px 22px; min-height: 44px; box-sizing: border-box; border: 1px solid #F5F2EA; border-radius: 999px; font-size: 15px; font-weight: 500; color: #F5F2EA; display: inline-flex; align-items: center">Book a shoot</a> -->
+<button type="button" onClick="{{openModal}}" style="padding: 12px 24px; min-height: 44px; box-sizing: border-box; border: 0; border-radius: 999px; background: {{accent}}; color: #0E0E0F; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center">Get Started</button>
+</div>
+</div>
+<div style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 56px; flex-wrap: wrap">
+<div style="flex: 1 1 420px; max-width: 640px; display: flex; flex-direction: column; gap: 28px">
+<div style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: {{accent}}; font-weight: 500">Turning Photography into Digital</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(44px, 7vw, 92px); line-height: 0.98; letter-spacing: -0.035em">Catch the light before it’s gone.</h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #A8A49A; max-width: 520px">Flash makes portraits, product and event photography that feels alive: sharp, honest and a little bit electric.</p>
+<div style="display: flex; gap: 14px; flex-wrap: wrap; padding-top: 8px">
+<!-- <a href="#book" style="padding: 16px 30px; min-height: 52px; box-sizing: border-box; background: {{accent}}; color: #0E0E0F; border-radius: 999px; font-weight: 500; font-size: 16px; display: inline-flex; align-items: center">Book a shoot</a>
+<a href="#work" style="padding: 16px 30px; min-height: 52px; box-sizing: border-box; border: 1px solid #5A5851; color: #F5F2EA; border-radius: 999px; font-weight: 500; font-size: 16px; display: inline-flex; align-items: center">View the portfolio</a> -->
+</div>
+</div>
+<img src="./assets/4ee66eee337175e42b3bd12ebab9097f.png" alt="Friends looking at event photos on a phone, with the Flash app, a cloud upload and shared photos around them" style="flex: 1 1 460px; max-width: 680px; width: 100%; height: auto; display: block; margin: 0 auto">
+</div>
+<div class="rv" style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding-top: 72px; display: flex; flex-direction: column; gap: 18px">
+<div style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: {{accent}}; font-weight: 500">Our services</div>
+<div role="tablist" aria-label="Services" style="display: flex; gap: 12px; flex-wrap: wrap">
+<button type="button" role="tab" aria-selected="{{ tab1Sel }}" class="{{ tab1Class }}" onClick="{{pickShare}}">AI Photo Sharing</button>
+<button type="button" role="tab" aria-selected="{{ tab2Sel }}" class="{{ tab2Class }}" onClick="{{pickAlbum}}">Album Selection</button>
+</div>
+</div>
+<sc-if value="{{ showShare }}" hint-placeholder-val="{{ true }}">
+<section id="share" style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding-top: 96px; display: flex; flex-direction: column">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px; max-width: 760px; padding-bottom: 56px">
+<div style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: {{accent}}; font-weight: 500">AI photo sharing</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 68px); line-height: 1; letter-spacing: -0.03em">Every guest gets their photos. Nobody chases anyone.</h2>
+<p class="p">Four steps from the party to the camera roll, powered by face matching that finds each guest in every shot.</p>
+</div>
+<div class="st">
+<div class="tx rv"><div class="num">01</div><h3 class="h3">Take photos</h3><p class="p">Guests snap photos throughout the event. Every frame lands in one shared gallery as it happens.</p></div>
+<div class="vis sc rv" role="img" aria-label="A photographer raises his camera, the flash fires and the group photo is saved">
+<img class="bg" src="./assets/f5ec8392a4aa9033034f747f086a289c.jpg" alt="">
+<div class="vf"><b style="left:-3px;top:-3px;border-right:0;border-bottom:0"></b><b style="right:-3px;top:-3px;border-left:0;border-bottom:0"></b><b style="left:-3px;bottom:-3px;border-right:0;border-top:0"></b><b style="right:-3px;bottom:-3px;border-left:0;border-top:0"></b></div>
+<div class="fl"></div>
+<div class="wash"></div>
+<div class="th"><img src="./assets/f5ec8392a4aa9033034f747f086a289c.jpg" alt=""><span>Saved to gallery</span></div>
+</div>
+</div>
+<div class="st">
+<div class="tx rv"><div class="num">02</div><h3 class="h3">Scan the QR</h3><p class="p">A Flash QR code at the venue opens the gallery in the browser. No app to install, no account to make.</p></div>
+<div class="vis ph3 rv"><img src="./assets/b5129a7ae8a741654b4969c254498e23.jpg" alt="Guest scanning the Flash QR code on the event board with a phone" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+</div>
+<div class="st">
+<div class="tx rv"><div class="num">03</div><h3 class="h3">Upload a selfie</h3><p class="p">One quick selfie is all the AI needs to recognise a face across every photo from the night.</p></div>
+<div class="vis ph3 rv"><img src="./assets/31f3b32ea0ef22ab8c208bd312652506.jpg" alt="Guest uploading a selfie on her phone, with a success message" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+</div>
+<div class="st">
+<div class="tx rv"><div class="num">04</div><h3 class="h3">View and download</h3><p class="p">Your photos appear instantly, ready to browse and save in full resolution.</p></div>
+<div class="vis ph3 rv"><img src="./assets/eec61c2fcff9bfe1ccabc1f3e126f50f.jpg" alt="Guest viewing favourite photos on her phone with download and share options" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+</div>
+</section>
+</sc-if>
+<sc-if value="{{ showAlbum }}" hint-placeholder-val="{{ false }}">
+<section id="album" style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding-top: 96px; display: flex; flex-direction: column">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px; max-width: 760px; padding-bottom: 56px">
+<div style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: {{accent}}; font-weight: 500">Album selection</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 68px); line-height: 1; letter-spacing: -0.03em">From shoot to final album, without the back and forth.</h2>
+<p class="p">Seven steps take your wedding and event photos from the camera to a client-approved album.</p>
+</div>
+<div class="st">
+<div class="tx rv"><div class="num">01</div><h3 class="h3">Take wedding or event images</h3><p class="p">Shoot the day the way you always do. Weddings, engagements and events all start the same way.</p></div>
+<div class="vis rv" role="img" aria-label="Photographer shooting a wedding group"><img src="./assets/f5ec8392a4aa9033034f747f086a289c.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><div class="pill" style="position: absolute; left: 16px; bottom: 16px; min-height: 36px; padding: 0 16px; font-size: 13px; background: {{accent}}">Wedding and event shoots</div></div>
+</div>
+<div class="st">
+<div class="tx rv"><div class="num">02</div><h3 class="h3">Upload images and folders to Flash</h3><p class="p">Drag in photos or whole folders. Flash keeps your event structure so the album stays organised.</p></div>
+<div class="vis ph4 rv"><img src="./assets/ab3dd10b765924d33fae306be08a1575.jpg" alt="Photographer at a computer uploading photos and folders to the Flash platform" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+</div>
+<div class="st">
+<div class="tx rv"><div class="num">03</div><h3 class="h3">Generate a unique view-only link</h3><p class="p">Create a private link made for this album. It is view-only, so clients can browse and choose without changing anything.</p></div>
+<div class="vis ph4 rv"><img src="./assets/4be612d3a4675196f4a00471c600ecc1.jpg" alt="Flash dashboard showing a generated view-only link and QR code" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+</div>
+<div class="st">
+<div class="tx rv"><div class="num">04</div><h3 class="h3">Send to client</h3><p class="p">Share the link by message or email. One tap and your client is looking at their album.</p></div>
+<div class="vis ph4 rv"><img src="./assets/f6adb65bc372830da8854ee672744d91.jpg" alt="Photographer sharing the view-only link with a client by WhatsApp or email" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+</div>
+<div class="st">
+<div class="tx rv"><div class="num">05</div><h3 class="h3">Client opens, selects and submits</h3><p class="p">Your client browses the gallery, taps the images they love and submits their selection.</p></div>
+<div class="vis ph4 rv"><img src="./assets/38d740688932600f8ce80b9f2946140e.jpg" alt="Client selecting favourite photos on her phone and submitting the selection" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+</div>
+<div class="st">
+<div class="tx rv"><div class="num">06</div><h3 class="h3">Selected images appear in your dashboard</h3><p class="p">Every pick shows up in your Flash dashboard, ready to review without screenshots or long email threads.</p></div>
+<div class="vis ph4 rv"><img src="./assets/119e23a5b255a1230fde3db2b6327397.jpg" alt="Flash dashboard showing the images selected by the client" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+</div>
+<div class="st">
+<div class="tx rv"><div class="num">07</div><h3 class="h3">Album selection done</h3><p class="p">The client's choices are locked in. Edit the chosen images and deliver the final album.</p></div>
+<div class="vis ph4 rv"><img src="./assets/8218e946b7c4d288328bacb350cdcf6c.jpg" alt="Flash dashboard showing album selection completed" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+</div>
+</section>
+</sc-if>
+<section id="reviews" style="max-width: 1280px; width: 100%; margin: 0 auto; box-sizing: border-box; padding-top: 120px; display: flex; flex-direction: column">
+<div class="rv" style="display: flex; flex-direction: column; gap: 20px; max-width: 760px; padding-bottom: 48px">
+<div style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: {{accent}}; font-weight: 500">Testimonials</div>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(36px, 5.5vw, 68px); line-height: 1; letter-spacing: -0.03em">Loved by couples, hosts and guests.</h2>
+</div>
+<div class="tm-w rv">
+<div class="tm-t">
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="6">
+<div class="tm-c" aria-hidden="{{ c.dup }}">
+<div aria-hidden="true" style="color: {{accent}}; letter-spacing: 4px; font-size: 18px">★★★★★</div>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #F5F2EA">“{{ c.q }}”</p>
+<div style="font-size: 14px; color: #A8A49A">{{ c.w }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+<footer style="max-width: 1280px; width: 100%; margin: 120px auto 0; box-sizing: border-box; border-top: 1px solid #2A2A2E; padding-top: 64px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap">
+<div class="rv" style="flex: 1 1 320px; max-width: 420px; display: flex; flex-direction: column; gap: 20px">
+<a href="#" aria-label="Flash home" style="position: relative; display: block; width: min(100%, 250px); aspect-ratio: 2.087 / 1; filter: drop-shadow(0 0 30px rgba(255,138,26,0.28))">
+<img src="./assets/78ca0aceed3dac20efce2a5d5d7e6a54.png" alt="Flash" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<img class="lgs" src="./assets/4a7d301a50c4b91baced3de24b522ec5.png" alt="" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+</a>
+<p style="margin: 0; font-size: 17px; line-height: 1.55; color: #A8A49A">Catch the light before it’s gone. Photography, shared the smart way.</p>
+</div>
+<div class="rv" style="display: flex; gap: 72px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: {{accent}}; font-weight: 500; padding-bottom: 8px">Services</div>
+<button type="button" class="ft-l" onClick="{{pickShare}}">AI Photo Sharing</button>
+<button type="button" class="ft-l" onClick="{{pickAlbum}}">Album Selection</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: {{accent}}; font-weight: 500; padding-bottom: 8px">Explore</div>
+<a class="nl" href="#work" style="font-size: 15px; min-height: 32px">Work</a>
+<a class="nl" href="#studio" style="font-size: 15px; min-height: 32px">Studio</a>
+<a class="nl" href="#contact" style="font-size: 15px; min-height: 32px">Contact</a>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<div style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: {{accent}}; font-weight: 500">Launching</div>
+<div style="font-size: 15px; color: #A8A49A">1 December 2026</div>
+<button type="button" onClick="{{openModal}}" style="padding: 12px 24px; min-height: 44px; box-sizing: border-box; border: 0; border-radius: 999px; background: {{accent}}; color: #0E0E0F; font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer">Get Started</button>
+</div>
+</div>
+</div>
+<div class="rv" style="border-top: 1px solid #2A2A2E; padding: 24px 0 8px; font-size: 14px; color: #A8A49A; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<span>© 2026 Flash. All rights reserved.</span>
+<span>Developed by Kartii❤️</span>
+</div>
+</footer>
+<sc-if value="{{ showModal }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeModal}}" style="position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.72); display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box">
+<div role="dialog" aria-modal="true" aria-labelledby="launch-title" onClick="{{stop}}" style="position: relative; width: 100%; max-width: 560px; box-sizing: border-box; background: #17171A; border: 1px solid #2A2A2E; border-radius: 28px; padding: 44px 32px 36px; display: flex; flex-direction: column; gap: 22px; text-align: center; align-items: center">
+<button type="button" aria-label="Close" onClick="{{closeModal}}" style="position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: transparent; color: #F5F2EA; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F5F2EA" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+<div style="font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: {{accent}}; font-weight: 500">Launching soon</div>
+<h2 id="launch-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 6vw, 40px); line-height: 1.05; letter-spacing: -0.03em">Flash goes live on 1 December 2026</h2>
+<div style="font-size: 16px; color: #A8A49A">Tuesday, 1 December 2026</div>
+<div role="timer" aria-label="Time left until launch" style="width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding-top: 6px">
+<sc-for list="{{ units }}" as="u" hint-placeholder-count="4">
+<div style="background: #0E0E0F; border: 1px solid #2A2A2E; border-radius: 16px; padding: 16px 4px; display: flex; flex-direction: column; gap: 6px; align-items: center">
+<div style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(28px, 8vw, 44px); line-height: 1; color: {{accent}}">{{ u.v }}</div>
+<div style="font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #A8A49A">{{ u.l }}</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ live }}" hint-placeholder-val="{{ false }}">
+<div style="font-size: 16px; font-weight: 500; color: {{accent}}">We are live now.</div>
+</sc-if>
+<div style="font-size: 15px; line-height: 1.5; color: #A8A49A">Be first in line when the doors open.</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#38BDF8"},"$preview":{"width":1440,"height":3800}}'>
+class Component extends DCLogic {
+componentWillUnmount() {
+clearInterval(this._t);
+}
+renderVals() {
+const st = this.state || {};
+const now = st.now || Date.now();
+const diff = Math.max(0, new Date(2026, 11, 1, 0, 0, 0).getTime() - now);
+const s = Math.floor(diff / 1000);
+const p = (n) => String(n).padStart(2, '0');
+const T = [
+['Our guests had their photos on their phones before the party was over. Nobody had to ask us for a single picture.', 'Wedding client'],
+['Sending the album link was so easy. We picked our favourites on the sofa and the list was with the photographer the same day.', 'Wedding client'],
+['Finding myself in hundreds of shots took one selfie. I downloaded my photos in seconds.', 'Event guest'],
+['Our team loved the shared gallery. No chasing people, no lost files.', 'Corporate event organiser'],
+['The dashboard shows exactly which images the client chose, so editing starts without any guesswork.', 'Photographer'],
+['Everything felt effortless, from the first photo to the final album.', 'Engagement shoot client']
+];
+const cards = [0, 1].flatMap((d) => T.map((t) => ({ q: t[0], w: t[1], dup: d === 1 })));
+const isAlbum = st.tab === 'album';
+const units = [
+{ v: p(Math.floor(s / 86400)), l: 'Days' },
+{ v: p(Math.floor((s % 86400) / 3600)), l: 'Hours' },
+{ v: p(Math.floor((s % 3600) / 60)), l: 'Minutes' },
+{ v: p(s % 60), l: 'Seconds' }
+];
+return {
+accent: this.props.accent ?? '#38BDF8',
+cards: cards,
+showModal: !!st.open,
+showShare: !isAlbum,
+showAlbum: isAlbum,
+tab1Sel: !isAlbum,
+tab2Sel: isAlbum,
+tab1Class: isAlbum ? 'tb' : 'tb on',
+tab2Class: isAlbum ? 'tb on' : 'tb',
+pickShare: () => this.setState({ tab: 'share' }),
+pickAlbum: () => this.setState({ tab: 'album' }),
+units: units,
+live: diff === 0,
+openModal: () => {
+clearInterval(this._t);
+this.setState({ open: true, now: Date.now() });
+this._t = setInterval(() => this.setState({ now: Date.now() }), 1000);
+},
+closeModal: () => {
+clearInterval(this._t);
+this.setState({ open: false });
+},
+stop: (e) => e.stopPropagation()
+};
+}
+}
+</script>
+</body>
+</html>
