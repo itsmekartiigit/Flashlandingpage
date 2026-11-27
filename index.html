@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flash — Hero</title>
 <script src="./_runtime/react.js"></script>
 <script src="./_runtime/react-dom.js"></script>
@@ -77,6 +78,32 @@ a{text-decoration:none}
 @keyframes thk{0%,62%{opacity:0;transform:translateY(30px) scale(1.25) rotate(-4deg)}78%,100%{opacity:1;transform:none}}
 @supports (animation-timeline: view()){.sc img.bg{animation:zm linear both;animation-timeline:--sc;animation-range:entry 5% cover 55%}.sc .vf{animation:vfk linear both;animation-timeline:--sc;animation-range:entry 5% cover 70%}.sc .fl{animation:flk linear both;animation-timeline:--sc;animation-range:entry 5% cover 70%}.sc .wash{animation:wsh linear both;animation-timeline:--sc;animation-range:entry 5% cover 70%}.sc .th{animation:thk linear both;animation-timeline:--sc;animation-range:entry 5% cover 70%}}
 @media (prefers-reduced-motion: reduce){.sc *{animation:none!important}.sc .th{opacity:1}}
+/* Small-screen layout: retain the same content and interactions, with roomier stacking. */
+@media (max-width: 760px){
+  x-dc > div{min-height:0!important;padding:20px 20px 48px!important;gap:40px!important}
+  x-dc > div > div[style*="max-width: 1280px"]{gap:28px!important}
+  nav{gap:18px!important}
+  .st{padding:40px 0;gap:24px;flex-direction:column!important;align-items:stretch}
+  .tx{flex:0 1 auto;max-width:none;width:100%;gap:14px}
+  .num{font-size:64px}
+  .h3{font-size:clamp(28px,8vw,40px)}
+  .p{font-size:16px}
+  .vis{flex:0 1 auto;width:100%;max-width:none;margin:0;aspect-ratio:4/3;border-radius:20px}
+  .sc{aspect-ratio:3/2}
+  .ph3{aspect-ratio:3/2}
+  .ph4{aspect-ratio:16/10}
+  section[id]{padding:64px 0 0!important}
+  #share,#album{padding-top:48px!important}
+  .tb{padding:0 18px;min-height:48px;font-size:14px}
+  .tm-c{padding:22px}
+  .pill{white-space:normal;text-align:center;padding:0 14px;font-size:13px}
+}
+@media (max-width: 420px){
+  x-dc > div{padding-left:16px!important;padding-right:16px!important}
+  nav{gap:14px!important;font-size:14px!important}
+  .st{padding:32px 0;gap:20px}
+  .num{font-size:56px}
+}
 </style>
 </helmet>
 <div style="min-height: 860px; box-sizing: border-box; background: #0E0E0F; color: #F5F2EA; font-family: Inter, sans-serif; padding: 28px 48px 72px; display: flex; flex-direction: column; gap: 56px; overflow: hidden">
